@@ -1,0 +1,376 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&display=swap');
+
+/* ================================================================
+   VENA LUXURY JEWELLERY — GLOBAL THEME
+   Deep Teal + Antique Gold + Warm Ivory
+================================================================ */
+
+:root {
+  /* PRIMARY TEAL PALETTE */
+  --teal-black: #032321;
+  --teal-deep: #052F2D;
+  --teal-dark: #063936;
+  --teal: #073F3D;
+  --teal-rich: #0A514D;
+  --teal-soft: #0D5A55;
+  --teal-light: #176862;
+
+  /* GOLD / BRONZE PALETTE */
+  --gold-dark: #80612F;
+  --gold-line: #9F7B3F;
+  --gold: #C9A15B;
+  --gold-warm: #D5AE69;
+  --gold-bright: #E7CA86;
+  --gold-light: #F0DDA7;
+
+  /* LIGHT / TYPOGRAPHY */
+  --ivory: #F4EFE3;
+  --ivory-bright: #FBF7EC;
+  --ivory-dim: #D8D1C1;
+  --stone: #BDB7A9;
+  --muted: #8E948B;
+
+  /* JEWELLERY SHADOWS */
+  --shadow-deep: rgba(0, 0, 0, 0.55);
+  --shadow-soft: rgba(0, 0, 0, 0.28);
+  --gold-glow: rgba(201, 161, 91, 0.22);
+  --teal-glow: rgba(13, 90, 85, 0.35);
+
+  /* GLASS */
+  --glass: rgba(255, 255, 255, 0.035);
+  --glass-strong: rgba(255, 255, 255, 0.065);
+  --glass-border: rgba(231, 202, 134, 0.22);
+
+  /* GRADIENTS */
+  --teal-gradient: linear-gradient(135deg, #032321 0%, #052F2D 45%, #073F3D 100%);
+  --teal-radial: radial-gradient(circle at 50% 30%, #0A514D 0%, #073F3D 45%, #032321 100%);
+  --gold-gradient: linear-gradient(120deg, #F0DDA7 0%, #C9A15B 45%, #8F6C36 70%, #E7CA86 100%);
+  --gold-soft-gradient: linear-gradient(120deg, #E7CA86, #C9A15B 55%, #F0DDA7);
+
+  /* MOTION */
+  --ease-signature: cubic-bezier(.16, .8, .24, 1);
+  --ease-luxury: cubic-bezier(.22, 1, .36, 1);
+
+  /* LAYOUT */
+  --page-padding: clamp(1.25rem, 4vw, 5rem);
+}
+
+/* ================================================================
+   RESET
+================================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--teal-black); }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--teal-gradient);
+  color: var(--ivory);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+#root { position: relative; min-height: 100vh; }
+img, svg { display: block; max-width: 100%; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+/* ================================================================
+   TYPOGRAPHY
+================================================================ */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+h1 { line-height: 0.95; }
+h2 { line-height: 1; }
+p { margin: 0; }
+
+/* ================================================================
+   EYEBROW
+================================================================ */
+.eyebrow {
+  font-family: 'Cinzel', serif;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--gold-bright);
+}
+
+/* ================================================================
+   GOLD TEXT
+================================================================ */
+.gold-text {
+  background: var(--gold-soft-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ================================================================
+   TEAL TEXT
+================================================================ */
+.teal-text { color: var(--teal-light); }
+
+/* ================================================================
+   SELECTION & SCROLLBAR
+================================================================ */
+::selection {
+  background: var(--gold);
+  color: var(--teal-black);
+}
+
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: var(--teal-black); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold-dark), var(--gold));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--gold-bright); }
+
+/* ================================================================
+   GLOBAL LUXURY GRAIN
+================================================================ */
+.luxury-grain {
+  position: relative;
+}
+.luxury-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  z-index: 50;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.8'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+/* ================================================================
+   LUXURY GLASS
+================================================================ */
+.luxury-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ================================================================
+   GOLD HAIRLINES
+================================================================ */
+.gold-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.gold-line-left {
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.gold-line-right {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+/* ================================================================
+   MODERN ORNAMENTAL PATTERN
+================================================================ */
+.luxury-pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: radial-gradient(
+    circle at center,
+    transparent 0,
+    transparent 45px,
+    rgba(231, 202, 134, 0.5) 46px,
+    transparent 47px
+  );
+  background-size: 140px 140px;
+  mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+}
+
+/* ================================================================
+   ORBITAL DECORATION
+================================================================ */
+.luxury-orbit {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(231, 202, 134, 0.12);
+  border-radius: 50%;
+  transform: rotateX(65deg) rotateZ(-15deg);
+  pointer-events: none;
+}
+.luxury-orbit::before,
+.luxury-orbit::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(231, 202, 134, 0.09);
+  border-radius: 50%;
+}
+.luxury-orbit::after {
+  inset: 25%;
+  border-color: rgba(231, 202, 134, 0.07);
+}
+
+/* ================================================================
+   ANIMATIONS
+================================================================ */
+.gem-glow {
+  filter: drop-shadow(0 0 18px rgba(231, 202, 134, 0.32));
+}
+
+.ring-sparkle {
+  animation: twinkle 2.6s ease-in-out infinite;
+  transform-origin: 302px 137px;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.65); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.luxury-float {
+  animation: luxuryFloat 7s ease-in-out infinite;
+}
+@keyframes luxuryFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.gold-shimmer {
+  background: linear-gradient(110deg, var(--gold-dark) 20%, var(--gold-bright) 45%, var(--gold) 55%, var(--gold-dark) 80%);
+  background-size: 220% 100%;
+  animation: goldShimmer 5s ease-in-out infinite;
+}
+@keyframes goldShimmer {
+  0% { background-position: 200% center; }
+  50% { background-position: 0% center; }
+  100% { background-position: -200% center; }
+}
+
+/* ================================================================
+   BUTTON SYSTEM
+================================================================ */
+.luxury-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.9rem 1.35rem;
+  border: 1px solid rgba(231, 202, 134, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--ivory);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  overflow: hidden;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.4s var(--ease-signature), border-color 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+}
+.luxury-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-105%);
+  background: linear-gradient(100deg, transparent, rgba(231, 202, 134, 0.14), transparent);
+  transition: transform 0.65s var(--ease-signature);
+}
+.luxury-button:hover {
+  transform: translateY(-3px);
+  border-color: rgba(231, 202, 134, 0.8);
+  background: rgba(231, 202, 134, 0.07);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22), 0 0 30px rgba(201, 161, 91, 0.08);
+}
+.luxury-button:hover::before {
+  transform: translateX(105%);
+}
+
+/* ================================================================
+   IMAGE TREATMENT
+================================================================ */
+.luxury-image {
+  position: relative;
+  overflow: hidden;
+}
+.luxury-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-luxury), filter 1.2s ease;
+}
+.luxury-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(3, 35, 33, 0.08), transparent 45%, rgba(3, 35, 33, 0.28));
+  pointer-events: none;
+}
+.luxury-image:hover img {
+  transform: scale(1.045);
+}
+
+/* ================================================================
+   SECTION BACKGROUND
+================================================================ */
+.luxury-section {
+  position: relative;
+  background: var(--teal-gradient);
+  overflow: hidden;
+}
+.luxury-section::before {
+  content: '';
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  top: -300px;
+  left: -250px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 161, 91, 0.08), transparent 70%);
+  pointer-events: none;
+}
+
+/* ================================================================
+   RESPONSIVE
+================================================================ */
+@media (max-width: 900px) {
+  :root { --page-padding: 1.5rem; }
+  .luxury-orbit { width: 330px; height: 330px; }
+}
+@media (max-width: 600px) {
+  :root { --page-padding: 1.1rem; }
+  .eyebrow { font-size: 0.62rem; letter-spacing: 0.25em; }
+  .luxury-orbit { width: 280px; height: 280px; }
+}
+
+/* ================================================================
+   ACCESSIBILITY & REDUCED MOTION
+================================================================ */
+:focus-visible {
+  outline: 1px solid var(--gold-bright);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
